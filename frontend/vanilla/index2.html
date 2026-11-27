@@ -375,6 +375,11 @@
             align-items: start
         }
 
+        .formation-cards.single {
+            grid-template-columns: minmax(0, min(100%, 590px));
+            justify-content: start
+        }
+
         .formation-card {
             overflow: hidden
         }
@@ -508,7 +513,8 @@
             min-width: 0;
             width: min(24%, 100px);
             text-align: center;
-            color: #fff
+            color: #fff;
+            z-index: 2;
         }
 
         .pitch-token {
@@ -573,6 +579,48 @@
             display: none
         }
 
+        .hover-home {
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .hover-home:hover {
+            opacity: 1;
+        }
+
+        .formation-tactics {
+            margin-top: 14px;
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #151c24;
+            display: grid;
+            gap: 12px;
+        }
+
+        .tactics-section h4 {
+            margin: 0 0 6px;
+            font-size: 12px;
+            letter-spacing: .04em;
+            color: var(--accent);
+        }
+
+        .tactics-section ul {
+            margin: 0;
+            padding-left: 18px;
+            color: #d5dde6;
+            font-size: 12px;
+            line-height: 1.55;
+        }
+
+        .tactics-section li+li {
+            margin-top: 4px;
+        }
+
+        .tactics-section:last-child h4 {
+            color: #f0c17a;
+        }
+
         @media(max-width:520px) {
             .pitch-board {
                 min-height: 500px
@@ -602,6 +650,7 @@
     </style>
     <script src="./app.js" defer></script>
 </head>
+<a href="/my-website/index.html" class="hover-home">🏠 home</a><br>
 
 <body>
     <header>
@@ -610,7 +659,7 @@
                     href="./roster.html">Roster</a></nav>
         </div>
         <div class="eyebrow">GUYS WHO LOVE BALLS</div>
-        <h1>Matchday squads</h1>
+        <h1>Squads Builder</h1>
         <p>Build your lineups and view each team on the pitch.</p>
     </header>
     <main>
@@ -622,7 +671,8 @@
                 </div>
                 <button id="clear" class="btn">Clear selection</button>
             </div>
-            <div class="notice">Select 6–12 players.</div>
+            <div class="notice">Select 6–12 outfield players. Goalkeepers are managed separately and cannot be assigned
+                to outfield positions.</div>
             <div id="roster" class="grid"></div>
             <div id="selection-error" class="notice error hidden"></div>
             <div class="footer"><span class="muted">At least 6 outfield players required.</span><button id="next"

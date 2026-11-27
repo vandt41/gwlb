@@ -1,9 +1,8 @@
 // GWLB frontend: reads the roster, formations and pre-calculated player OVRs.
 // No downloads, file writes, or C++ HTTP API are required.
-const TEAM_URL = './../../private-data/bmg_team.json';
-const FORMATIONS_URL = './formations.json';
-const RATINGS_URL = './../../private-data/players_ovrs.json';
-
+const TEAM_URL = './data/bmg_team.json';
+const FORMATIONS_URL = './data/formations.json';
+const RATINGS_URL = './data/players_ovrs.json';
 const OUTFIELD_POSITIONS = ['CB', 'CM', 'WG', 'ST'];
 const RATING_INDEX = { CB: 0, CM: 1, WG: 2, ST: 3, BASE: 4 };
 const MAX_SELECTED = 12;
@@ -135,7 +134,7 @@ function renderRoster() {
         name.textContent = player.name;
         const meta = document.createElement('span');
         meta.className = 'meta';
-        meta.textContent = `   OVR ${formatRating(ratingFor(player.id, 'BASE'))}`;
+        meta.textContent = `    OVR ${formatRating(ratingFor(player.id, 'BASE'))}`;
         details.append(name, meta);
         button.append(number, details);
         button.addEventListener('click', () => togglePlayer(player.id));
@@ -530,6 +529,7 @@ function showResults() {
     }
 
     root.classList.add('formation-cards');
+    root.classList.toggle('single', squadNames.length === 1);
     for (const squadName of squadNames) {
         root.append(renderFormationBoard(squadName));
     }

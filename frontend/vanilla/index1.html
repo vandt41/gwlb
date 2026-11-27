@@ -25,6 +25,40 @@
             margin: 0
         }
 
+        .site-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 24px
+        }
+
+        .brand {
+            font-weight: 900;
+            letter-spacing: .12em;
+            color: #f2f4f7;
+            text-decoration: none
+        }
+
+        .site-nav nav {
+            display: flex;
+            gap: 8px
+        }
+
+        .site-nav nav a {
+            padding: 8px 12px;
+            border-radius: 8px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 13px
+        }
+
+        .site-nav nav a.active,
+        .site-nav nav a:hover {
+            background: #263b32;
+            color: var(--accent)
+        }
+
         header {
             padding: 24px 5vw;
             background: #171c24;
@@ -341,6 +375,11 @@
             align-items: start
         }
 
+        .formation-cards.single {
+            grid-template-columns: minmax(0, min(100%, 590px));
+            justify-content: start
+        }
+
         .formation-card {
             overflow: hidden
         }
@@ -539,6 +578,15 @@
             display: none
         }
 
+        .hover-home {
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .hover-home:hover {
+            opacity: 1;
+        }
+
         @media(max-width:520px) {
             .pitch-board {
                 min-height: 500px
@@ -568,11 +616,16 @@
     </style>
     <script src="./app.js" defer></script>
 </head>
+<a href="/my-website/index.html" class="hover-home">🏠 home</a><br>
 
 <body>
     <header>
+        <div class="site-nav"><a class="brand" href="./index.html">GWLB</a>
+            <nav aria-label="Main navigation"><a class="active" href="./index.html">Squads</a><a
+                    href="./roster.html">Roster</a></nav>
+        </div>
         <div class="eyebrow">GUYS WHO LOVE BALLS</div>
-        <h1>Matchday squads</h1>
+        <h1>Squads Builder</h1>
         <p>Build your lineups and view each team on the pitch.</p>
     </header>
     <main>
@@ -584,7 +637,8 @@
                 </div>
                 <button id="clear" class="btn">Clear selection</button>
             </div>
-            <div class="notice">Select 6–12 players. </div>
+            <div class="notice">Select 6–12 outfield players. Goalkeepers are managed separately and cannot be assigned
+                to outfield positions.</div>
             <div id="roster" class="grid"></div>
             <div id="selection-error" class="notice error hidden"></div>
             <div class="footer"><span class="muted">At least 6 outfield players required.</span><button id="next"

@@ -1,0 +1,48 @@
+{
+    "2-3-1": {
+        "bestfor": "defensive",
+        "attack": [
+            "CB stays wide, ball builds out from the goalkeeper",
+            "Ball go from GK to CB to Wingers or longball to the Striker",
+            "Wingers can then play forward or backward or play 1-2 with Midfielder"
+        ],
+        "defend": [
+            "Wingers track opponent's runners while the Midfielder close the midfield lane",
+            "Striker have to be ready to hold the ball up and wait for the MF and Wingers"
+        ],
+        "watch-out": [
+            "Two defenders will be exposed on the counter if the Wingers don’t track back",
+            "The MF have to play safe, usually 1-2 touches avoiding losing possession"
+        ]
+    },
+    "3-2-1": {
+        "bestfor": "control",
+        "attack": [
+            "The MF can drop into the gaps of 3 defenders to starts bringing the ball up",
+            "One winger steps into the gaps left by 2 MF when the other wing have the ball"
+        ],
+        "defend": [
+            "Stays close and compact",
+            "Dont press too high"
+        ],
+        "watch-out": [
+            "The striker can be left alone since there's no real wingers upfront"
+        ]
+    },
+    "1-3-2": {
+        "bestfor": "attack",
+        "attack": [
+            "five players attack, centre midfielder supports from behind and switches play",
+            "the wingers overlap the strikers",
+            "one striker run in behind while the other comes short"
+        ],
+        "defend": [
+            "1-on-1, only works if the whole team presses together",
+            "The midfielder drop back to cover while the CB reads and cut the longball"
+        ],
+        "watch-out": [
+            "The MF have to drop back after loosing possession",
+            "Two forwards standing next to each other, which makes them easy to mark"
+        ]
+    }
+}

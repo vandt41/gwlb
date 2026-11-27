@@ -1,11 +1,90 @@
 // GWLB frontend: reads the roster, formations and pre-calculated player OVRs.
 // No downloads, file writes, or C++ HTTP API are required.
-const TEAM_URL = './../../private-data/bmg_team.json';
-const FORMATIONS_URL = './formations.json';
-const RATINGS_URL = './../../private-data/players_ovrs.json';
-
+const TEAM_URL = './data/bmg_team.json';
+const FORMATIONS_URL = './data/formations.json';
+const RATINGS_URL = './data/players_ovrs.json';
+const TACTICS_URL = './data/formation_tactics.json';
 const OUTFIELD_POSITIONS = ['CB', 'CM', 'WG', 'ST'];
 const RATING_INDEX = { CB: 0, CM: 1, WG: 2, ST: 3, BASE: 4 };
+// Position coordinates are percentages of the pitch.
+// x: 0 = left, 100 = right
+// y: 0 = opponent's goal, 100 = our goalkeeper's goal
+const FORMATION_COORDINATES = {
+    '2-3-1': {
+        ST: [{ x: 50, y: 18 }],
+        WG: [{ x: 15, y: 62 }, { x: 85, y: 62 }],
+        CM: [{ x: 50, y: 65 }],
+        CB: [{ x: 32, y: 80 }, { x: 68, y: 80 }],
+        GK: [{ x: 50, y: 92 }]
+    },
+
+    '3-2-1': {
+        ST: [{ x: 50, y: 18 }],
+        WG: [{ x: 15, y: 60 }, { x: 85, y: 60 }],
+        CM: [{ x: 38, y: 65 }, { x: 62, y: 65 }],
+        CB: [{ x: 50, y: 77 }],
+        GK: [{ x: 50, y: 92 }]
+    },
+
+    '1-3-2': {
+        ST: [{ x: 35, y: 16 }, { x: 65, y: 16 }],
+        WG: [{ x: 15, y: 35 }, { x: 85, y: 35 }],
+        CM: [{ x: 50, y: 40 }],
+        CB: [{ x: 50, y: 60 }],
+        GK: [{ x: 50, y: 92 }]
+    }
+};
+const FORMATION_COORDINATES_DEF = {
+    '2-3-1': {
+        ST: [{ x: 50, y: 18 }],
+        WG: [{ x: 15, y: 62 }, { x: 85, y: 62 }],
+        CM: [{ x: 50, y: 65 }],
+        CB: [{ x: 32, y: 80 }, { x: 68, y: 80 }],
+        GK: [{ x: 50, y: 92 }]
+    },
+
+    '3-2-1': {
+        ST: [{ x: 50, y: 18 }],
+        WG: [{ x: 15, y: 60 }, { x: 85, y: 60 }],
+        CM: [{ x: 38, y: 65 }, { x: 62, y: 65 }],
+        CB: [{ x: 50, y: 77 }],
+        GK: [{ x: 50, y: 92 }]
+    },
+
+    '1-3-2': {
+        ST: [{ x: 35, y: 16 }, { x: 65, y: 16 }],
+        WG: [{ x: 15, y: 35 }, { x: 85, y: 35 }],
+        CM: [{ x: 50, y: 40 }],
+        CB: [{ x: 50, y: 60 }],
+        GK: [{ x: 50, y: 92 }]
+    }
+};
+const FORMATION_COORDINATES_ATK = {
+    '2-3-1': {
+        ST: [{ x: 50, y: 35 }],
+        WG: [{ x: 15, y: 20 }, { x: 85, y: 20 }],
+        CM: [{ x: 50, y: 55 }],
+        CB: [{ x: 32, y: 80 }, { x: 68, y: 80 }],
+        GK: [{ x: 50, y: 92 }]
+    },
+
+    '3-2-1': {
+        ST: [{ x: 50, y: 35 }],
+        WG: [{ x: 15, y: 55 }, { x: 85, y: 55 }],
+        CM: [{ x: 38, y: 50 }, { x: 62, y: 50 }],
+        CB: [{ x: 50, y: 77 }],
+        GK: [{ x: 50, y: 92 }]
+    },
+
+    '1-3-2': {
+        ST: [{ x: 35, y: 16 }, { x: 65, y: 16 }],
+        WG: [{ x: 15, y: 35 }, { x: 85, y: 35 }],
+        CM: [{ x: 50, y: 40 }],
+        CB: [{ x: 50, y: 60 }],
+        GK: [{ x: 50, y: 92 }]
+    }
+};
+
 const MAX_SELECTED = 12;
 const MIN_SELECTED = 6;
 const REQUIRED_OUTFIELD = 6;
@@ -15,6 +94,7 @@ let players = [];
 let goalkeepers = [];
 let playerRatings = {};
 let formations = {};
+let formationTactics = {};
 let selected = [];
 let squads = {
     Squad1: { formation: '', goalkeeperId: '', positions: blankPositions() },
@@ -63,10 +143,11 @@ function formatRating(value) {
 
 async function init() {
     try {
-        const [team, formationData, ratings] = await Promise.all([
+        const [team, formationData, ratings, formationTacticsData] = await Promise.all([
             loadJson(TEAM_URL),
             loadJson(FORMATIONS_URL),
-            loadJson(RATINGS_URL)
+            loadJson(RATINGS_URL),
+            loadJson(TACTICS_URL)
         ]);
 
         if (!Array.isArray(team.players) || !Array.isArray(team.GK)) {
@@ -80,6 +161,7 @@ async function init() {
         goalkeepers = team.GK;
         formations = formationData;
         playerRatings = ratings;
+        formationTactics = formationTacticsData;
 
         validateRoster(players, 'outfield');
         validateRoster(goalkeepers, 'goalkeeper');
@@ -135,7 +217,7 @@ function renderRoster() {
         name.textContent = player.name;
         const meta = document.createElement('span');
         meta.className = 'meta';
-        meta.textContent = `ID ${player.id} · Base OVR ${formatRating(ratingFor(player.id, 'BASE'))}`;
+        meta.textContent = `    OVR ${formatRating(ratingFor(player.id, 'BASE'))}`;
         details.append(name, meta);
         button.append(number, details);
         button.addEventListener('click', () => togglePlayer(player.id));
@@ -471,33 +553,58 @@ function renderFormationBoard(squadName) {
     const bottomBox = document.createElement('div');
     bottomBox.className = 'pitch-box bottom';
     board.append(half, circle, topBox, bottomBox);
-
-    // Attack at the top, goalkeeper at the bottom. Each line follows the
-    // selected formation's position capacities, not a hard-coded layout.
+    // Render players using formation-specific x/y coordinates.
     const capacities = formations[squad.formation] || {};
+    const coordinates = FORMATION_COORDINATES[squad.formation] || {};
+
     for (const position of ['ST', 'WG', 'CM', 'CB']) {
         const capacity = Number(capacities[position] || 0);
         if (!capacity) continue;
-        const line = document.createElement('div');
-        line.className = 'pitch-line';
+
         const assigned = squad.positions[position] || [];
+        const positionCoordinates = coordinates[position] || [];
+
         for (let slot = 0; slot < capacity; slot++) {
             const playerId = assigned[slot];
             const player = playerId === undefined
                 ? null
                 : selected.find((item) => item.id === playerId);
-            line.append(createPitchPlayer(player, position));
+
+            // Use configured coordinates, or a safe fallback if missing.
+            const coordinate = positionCoordinates[slot] || {
+                x: 50,
+                y: 20 + slot * 10
+            };
+
+            const wrapper = createPitchPlayer(player, position);
+
+            wrapper.style.position = 'absolute';
+            wrapper.style.left = `${coordinate.x}%`;
+            wrapper.style.top = `${coordinate.y}%`;
+            wrapper.style.transform = 'translate(-50%, -50%)';
+
+            board.append(wrapper);
         }
-        board.append(line);
     }
 
-    const gkLine = document.createElement('div');
-    gkLine.className = 'pitch-line gk-line';
+    // Goalkeeper coordinate
     const goalkeeper = goalkeepers.find(
         (item) => String(item.id) === String(squad.goalkeeperId)
     );
-    gkLine.append(createPitchPlayer(goalkeeper || null, 'GK', true));
-    board.append(gkLine);
+
+    const goalkeeperCoordinate = coordinates.GK?.[0] || {
+        x: 50,
+        y: 92
+    };
+
+    const gkWrapper = createPitchPlayer(goalkeeper || null, 'GK', true);
+
+    gkWrapper.style.position = 'absolute';
+    gkWrapper.style.left = `${goalkeeperCoordinate.x}%`;
+    gkWrapper.style.top = `${goalkeeperCoordinate.y}%`;
+    gkWrapper.style.transform = 'translate(-50%, -50%)';
+
+    board.append(gkWrapper);
     card.append(board);
 
     const legend = document.createElement('div');
@@ -505,6 +612,42 @@ function renderFormationBoard(squadName) {
     const gkOvr = goalkeeper ? formatRating(goalkeeperRating(goalkeeper.id)) : '—';
     legend.textContent = `GK OVR ${gkOvr} · Goalkeeper excluded from team OVR`;
     card.append(legend);
+
+    // Tactical notes are loaded from formation_tactics.json and shown
+    // directly beneath the goalkeeper/team OVR legend.
+    const tactics = formationTactics[squad.formation];
+    if (tactics) {
+        const notes = document.createElement('div');
+        notes.className = 'formation-tactics';
+
+        const sections = [
+            ['When attack', tactics.attack],
+            ['When defend', tactics.defend],
+            ['Watch-out', tactics['watch-out']]
+        ];
+
+        for (const [headingText, items] of sections) {
+            if (!Array.isArray(items) || items.length === 0) continue;
+
+            const section = document.createElement('section');
+            section.className = 'tactics-section';
+
+            const heading = document.createElement('h4');
+            heading.textContent = headingText;
+
+            const list = document.createElement('ul');
+            for (const itemText of items) {
+                const item = document.createElement('li');
+                item.textContent = itemText;
+                list.append(item);
+            }
+
+            section.append(heading, list);
+            notes.append(section);
+        }
+
+        if (notes.childElementCount) card.append(notes);
+    }
 
     if (average === null) {
         const note = document.createElement('div');
@@ -530,6 +673,7 @@ function showResults() {
     }
 
     root.classList.add('formation-cards');
+    root.classList.toggle('single', squadNames.length === 1);
     for (const squadName of squadNames) {
         root.append(renderFormationBoard(squadName));
     }
