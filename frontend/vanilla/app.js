@@ -197,7 +197,7 @@ function renderRoster() {
         root.append(button);
     });
 
-    $('#count').textContent = `${selected.length}/${MAX_SELECTED} outfield players selected`;
+    $('#count').textContent = `${selected.length}/${MAX_SELECTED} players selected`;
     $('#next').classList.toggle('hidden', selected.length < MIN_SELECTED);
 }
 
@@ -215,7 +215,7 @@ function togglePlayer(id) {
     } else if (selected.length < MAX_SELECTED) {
         selected.push(players.find((player) => player.id === id));
     } else {
-        showError('#selection-error', `You can select up to ${MAX_SELECTED} outfield players.`);
+        showError('#selection-error', `You can select up to ${MAX_SELECTED} players.`);
     }
     renderRoster();
     renderPitches();
@@ -248,7 +248,7 @@ function openBuilder() {
     $('#selection').classList.add('hidden');
     $('#results').classList.add('hidden');
     $('#builder').classList.remove('hidden');
-    $('#builder-count').textContent = `${selected.length} selected outfield players`;
+    $('#builder-count').textContent = `${selected.length} selected players`;
 
     for (const squadName of ['Squad1', 'Squad2']) {
         if (!formations[squads[squadName].formation]) {
@@ -508,10 +508,32 @@ function renderFormationBoard(squadName) {
     scoreLabel.textContent = 'TEAM OVR';
     score.append(scoreLabel);
 
+    const tactics = formationTactics[squad.formation];
+
+    // Formation badge + tactical tendency badge
     const badge = document.createElement('span');
     badge.className = 'formation-badge';
     badge.textContent = squad.formation;
-    head.append(identity, score, badge);
+
+    const badgeContainer = document.createElement('div');
+    badgeContainer.className = 'formation-badge-container';
+
+    badgeContainer.append(badge);
+
+    const tendency = tactics?.bestfor;
+
+    if (tendency) {
+        const tendencyBadge = document.createElement('span');
+
+        tendencyBadge.className =
+            `formation-tendency-badge ${tendency.toLowerCase()}`;
+
+        tendencyBadge.textContent = tendency;
+
+        badgeContainer.append(tendencyBadge);
+    }
+
+    head.append(identity, score, badgeContainer);
     card.append(head);
 
     const pitchLayout = document.createElement('div');
@@ -617,7 +639,6 @@ function renderFormationBoard(squadName) {
 
     // Tactical notes are loaded from formation_tactics.json and shown
     // directly beneath the goalkeeper/team OVR legend.
-    const tactics = formationTactics[squad.formation];
     if (tactics) {
         const notes = document.createElement('div');
         notes.className = 'formation-tactics';
@@ -680,7 +701,7 @@ function showResults() {
         root.append(renderFormationBoard(squadName));
     }
 
-    $('#result-subtitle').textContent = 'Full-pitch lineups · Ratings loaded from players_ovrs.json';
+    $('#result-subtitle').textContent = 'Full-pitch lineups · Ratings loaded from roster';
     $('#builder').classList.add('hidden');
     $('#results').classList.remove('hidden');
 }

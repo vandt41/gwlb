@@ -11,9 +11,9 @@
                 "pace": 75,
                 "shooting": 65,
                 "passing": 60,
-                "dribbling": 30,
+                "dribbling": 35,
                 "defending": 80,
-                "stamina": 70,
+                "stamina": 75,
                 "positioning": 65,
                 "physicality": 80
             },
@@ -30,7 +30,7 @@
             "position_abbr": "CB",
             "position": "Central Back",
             "attributes": {
-                "pace": 50,
+                "pace": 60,
                 "shooting": 65,
                 "passing": 80,
                 "dribbling": 40,
@@ -41,7 +41,8 @@
             },
             "Skills": [],
             "Badges": [
-                "Diesel"
+                "Diesel",
+                "1v2 Specialist"
             ]
         },
         {
@@ -63,7 +64,8 @@
             "Skills": [],
             "Badges": [
                 "Gspot",
-                "Lê Hầm"
+                "Lê Hầm",
+                "Injured"
             ]
         },
         {
@@ -90,7 +92,7 @@
         },
         {
             "id": 5,
-            "name": "Nghia",
+            "name": "A Nghia",
             "jersey_number": 10,
             "position_abbr": "CM",
             "position": "Central Midfielder",
@@ -99,10 +101,10 @@
                 "shooting": 50,
                 "passing": 70,
                 "dribbling": 85,
-                "defending": 65,
+                "defending": 60,
                 "stamina": 70,
                 "positioning": 85,
-                "physicality": 50
+                "physicality": 55
             },
             "Skills": [],
             "Badges": [
@@ -124,7 +126,7 @@
                 "defending": 90,
                 "stamina": 75,
                 "positioning": 90,
-                "physicality": 75
+                "physicality": 80
             },
             "Skills": [],
             "Badges": [
@@ -205,16 +207,17 @@
             "position": "Winger",
             "attributes": {
                 "pace": 60,
-                "shooting": 90,
-                "passing": 85,
+                "shooting": 80,
+                "passing": 90,
                 "dribbling": 90,
-                "defending": 75,
-                "stamina": 70,
+                "defending": 80,
+                "stamina": 75,
                 "positioning": 75,
                 "physicality": 85
             },
             "Skills": [],
             "Badges": [
+                "1v2 Specialist",
                 "Peter File",
                 "Erwin"
             ]
@@ -227,12 +230,12 @@
             "position": "Central Midfielder",
             "attributes": {
                 "pace": 66,
-                "shooting": 60,
+                "shooting": 66,
                 "passing": 80,
                 "dribbling": 60,
-                "defending": 72,
+                "defending": 75,
                 "stamina": 75,
-                "positioning": 65,
+                "positioning": 70,
                 "physicality": 80
             },
             "Skills": [],
@@ -244,17 +247,17 @@
         {
             "id": 12,
             "name": "Tri",
-            "jersey_number": 35,
+            "jersey_number": 99,
             "position_abbr": "W",
             "position": "Winger",
             "attributes": {
                 "pace": 60,
-                "shooting": 75,
-                "passing": 90,
-                "dribbling": 65,
-                "defending": 60,
+                "shooting": 80,
+                "passing": 80,
+                "dribbling": 60,
+                "defending": 65,
                 "stamina": 60,
-                "positioning": 50,
+                "positioning": 70,
                 "physicality": 50
             },
             "Skills": [],
@@ -275,7 +278,7 @@
                 "dribbling": 50,
                 "defending": 85,
                 "stamina": 65,
-                "positioning": 55,
+                "positioning": 70,
                 "physicality": 85
             },
             "Skills": [],
@@ -286,7 +289,7 @@
         {
             "id": 14,
             "name": "Thuong",
-            "jersey_number": 35,
+            "jersey_number": 7,
             "position_abbr": "W",
             "position": "Winger",
             "attributes": {
@@ -308,17 +311,17 @@
         {
             "id": 15,
             "name": "Binh",
-            "jersey_number": 35,
+            "jersey_number": 99,
             "position_abbr": "CB",
             "position": "Central Back",
             "attributes": {
                 "pace": 45,
-                "shooting": 50,
-                "passing": 65,
+                "shooting": 55,
+                "passing": 70,
                 "dribbling": 50,
                 "defending": 75,
                 "stamina": 60,
-                "positioning": 50,
+                "positioning": 70,
                 "physicality": 60
             },
             "Skills": [],
@@ -329,7 +332,7 @@
         {
             "id": 16,
             "name": "Tu",
-            "jersey_number": 35,
+            "jersey_number": 99,
             "position_abbr": "W",
             "position": "Winger",
             "attributes": {
@@ -340,7 +343,7 @@
                 "defending": 70,
                 "stamina": 65,
                 "positioning": 80,
-                "physicality": 60
+                "physicality": 65
             },
             "Skills": [],
             "Badges": [
@@ -355,11 +358,11 @@
             "position_abbr": "CM",
             "position": "Central Midfielder",
             "attributes": {
-                "pace": 75,
+                "pace": 85,
                 "shooting": 70,
-                "passing": 75,
-                "dribbling": 70,
-                "defending": 80,
+                "passing": 80,
+                "dribbling": 65,
+                "defending": 75,
                 "stamina": 80,
                 "positioning": 75,
                 "physicality": 70
@@ -373,7 +376,7 @@
         {
             "id": 99,
             "name": "CR7",
-            "jersey_number": 35,
+            "jersey_number": 7,
             "position_abbr": "W",
             "position": "Winger",
             "attributes": {
@@ -386,7 +389,11 @@
                 "positioning": 100,
                 "physicality": 100
             },
-            "Skills": [],
+            "Skills": [
+                "Ronaldo Chop",
+                "Knuckleball",
+                "Step Overs"
+            ],
             "Badges": [
                 "GOAT"
             ]
